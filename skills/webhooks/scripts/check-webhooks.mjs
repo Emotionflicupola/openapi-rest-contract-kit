@@ -4,6 +4,7 @@
 // Repository Baseline Suite: Emotionflicupola/openapi-rest-contract-kit (edition 0decc4c1d812)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "webhooks";
 const SKILL_TITLE = "Webhooks";

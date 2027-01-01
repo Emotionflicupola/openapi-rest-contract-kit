@@ -4,6 +4,7 @@
 // Repository Baseline Suite: Emotionflicupola/openapi-rest-contract-kit (edition b926938948d8)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "nodejs";
 const SKILL_TITLE = "Node.js";
