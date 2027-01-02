@@ -9,7 +9,7 @@ metadata:
 
 # Webhooks
 
-Production webhook ingestion and delivery engineering covering raw-body HMAC-SHA256 verification, constant-time dual-secrets rotation, replay-timestamp windows, and atomic idempotent queueing.
+Production webhook ingestion and delivery engineering covering raw-body HMAC-SHA256 verification, constant-time dual-secret rotation, replay-timestamp windows, and atomic idempotent queueing.
 
 ## Quick Start
 
@@ -30,7 +30,7 @@ node .agents/skills/webhooks/scripts/check-webhooks.mjs --json
 Apply this skill when working on tasks involving:
 
 - Verifying inbound webhook HMAC-SHA256 signatures strictly against raw request `Buffer` bytes before JSON parsing
-- Enforcing timestamp replay-tolerance windows (`t=<unix>`) and zero-downtime dual-secrets signing key rotation
+- Enforcing timestamp replay-tolerance windows (`t=<unix>`) and zero-downtime dual-secret signing key rotation
 - Preventing duplicate side effects across at-least-once webhook retries via atomic `event_id` deduplication stores
 - Decoupling webhook HTTP ingress (`202 Accepted` in < 250 ms) from slow downstream business workers via durable queues
 - Preventing timing side-channel leaks using `crypto.timingSafeEqual` on equal-length digest buffers
@@ -38,7 +38,7 @@ Apply this skill when working on tasks involving:
 
 ## Architecture & Implementation Rules
 
-### 1. Raw-Body HMAC Verification, Replay Windows & Dual-secrets Rotation
+### 1. Raw-Body HMAC Verification, Replay Windows & Dual-Secret Rotation
 - Compute HMAC-SHA256 strictly over the exact raw request body `Buffer` concatenated with the signed timestamp (`${t}.${rawBody}`); never verify against re-serialized `JSON.stringify(req.body)`.
 - Compare computed and supplied hex digests using `crypto.timingSafeEqual` only after validating identical byte lengths so timing oracles and `RangeError` crashes cannot occur.
 - Reject any delivery whose signed Unix timestamp deviates from server UTC time by more than a tight replay window (e.g., `300s`) to neutralize captured-request replay attacks.
@@ -92,8 +92,8 @@ export function verifyWebhookSignature(rawBody: Buffer, sigHeader: string, opts:
 
   const prefix = Buffer.from(`${parsed.timestamp}.`, 'utf8');
   const signedBytes = Buffer.concat([prefix, rawBody]);
-  for (const secrets of opts.secrets) {
-    const expected = createHmac('sha256', secrets).update(signedBytes).digest();
+  for (const secret of opts.secrets) {
+    const expected = createHmac('sha256', secret).update(signedBytes).digest();
     for (const candidateHex of parsed.signatures) {
       const candidate = Buffer.from(candidateHex, 'hex');
       if (candidate.length === expected.length && timingSafeEqual(candidate, expected)) return true;

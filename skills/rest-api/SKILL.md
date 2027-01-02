@@ -87,7 +87,7 @@ export async function listOrders(store: OrderStore, rawCursor: string | undefine
   let cursor: { createdAt: string; id: string } | null = null;
   if (rawCursor) {
     try { cursor = JSON.parse(Buffer.from(rawCursor, 'base64url').toString('utf8')); }
-    catch { return problem(400, 'Invalid cursor', 'Cursor tokens is malformed.'); }
+    catch { return problem(400, 'Invalid cursor', 'Cursor token is malformed.'); }
   }
   const rows = await store.listAfter(cursor, limit + 1);
   const hasMore = rows.length > limit;
