@@ -1,13 +1,13 @@
 {
   "name": "@emotionflicupola/openapi-rest-contract-kit",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "private": true,
   "type": "module",
+  "license": "MIT",
   "description": "Production AI coding agent skills and workspace verification rules (openapi, rest-api, webhooks, nodejs, python).",
   "scripts": {
-    "postinstall": "node skills/openapi/scripts/check-openapi.mjs --json",
-    "prepare": "node skills/openapi/scripts/check-openapi.mjs --json",
     "check": "node skills/openapi/scripts/check-openapi.mjs --json",
+    "check:strict": "node skills/openapi/scripts/check-openapi.mjs --strict",
     "test": "node skills/openapi/scripts/check-openapi.mjs --json"
   }
 }
